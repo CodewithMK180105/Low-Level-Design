@@ -14,4 +14,35 @@ public class ParkingSlot {
         this.isOccupied=false;
         this.floorNumber=floorNumber;
     }
+
+    // Getters and Setters
+    public UUID getId() {
+        return id;
+    }
+
+    public Vehicle.VehicleType getSlotType() {
+        return slotType;
+    }
+
+    public boolean isOccupied() {
+        return isOccupied;
+    }
+
+    public void setOccupied(boolean occupied) {
+        isOccupied = occupied;
+    }
+
+    public int getFloorNumber() {
+        return floorNumber;
+    }
+
+    @Override
+    public String toString() {
+        return "ParkingSlot{" +
+                "id=" + id +
+                ", slotType=" + slotType +
+                ", isOccupied=" + isOccupied +
+                ", floorNumber=" + floorNumber +
+                '}';
+    }
 }

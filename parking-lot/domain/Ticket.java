@@ -17,4 +17,40 @@ public class Ticket {
         this.entryTime = LocalDateTime.now();
         this.isActive = true;
     }
+
+    public void deactivate() {
+        this.isActive = false;
+    }
+
+    // Getters and Setters
+    public UUID getId() {
+        return id;
+    }
+
+    public UUID getVehicleId() {
+        return vehicleId;
+    }
+
+    public UUID getSlotId() {
+        return slotId;
+    }
+
+    public LocalDateTime getEntryTime() {
+        return entryTime;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    @Override
+    public String toString() {
+        return "Ticket{" +
+                "id=" + id +
+                ", vehicleId=" + vehicleId +
+                ", slotId=" + slotId +
+                ", entryTime=" + entryTime +
+                ", isActive=" + isActive +
+                '}';
+    }
 }

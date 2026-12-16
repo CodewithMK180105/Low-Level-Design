@@ -24,4 +24,44 @@ public class Payment {
         this.gateway=gateway;
         this.status=PaymentStatus.PENDING;
     }
+
+    public void markAsSuccess() {
+        this.status = PaymentStatus.SUCCESS;
+    }
+
+    public void markAsFailed() {
+        this.status = PaymentStatus.FAILED;
+    }
+
+    // Getters and Setters
+    public UUID getId() {
+        return id;
+    }
+
+    public UUID getTicketId() {
+        return ticketId;
+    }
+
+    public double getAmount() {
+        return amount;
+    }
+
+    public PaymentGateway getGateway() {
+        return gateway;
+    }
+
+    public PaymentStatus getStatus() {
+        return status;
+    }
+
+    @Override
+    public String toString() {
+        return "Payment{" +
+                "id=" + id +
+                ", ticketId=" + ticketId +
+                ", amount=" + amount +
+                ", gateway=" + gateway +
+                ", status=" + status +
+                '}';
+    }
 }

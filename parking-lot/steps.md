@@ -12,3 +12,6 @@
 5. **Discuss the Architecture**
    - Define the class structure.
    - Identify the relationships between classes.
+6. **Core use cases and methods**
+7. **OOP Principles and Design Patterns**
+8. **Discuss handling the Edge Cases**

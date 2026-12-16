@@ -16,4 +16,26 @@ public class Vehicle {
         this.licensePlate=licensePlate;
         this.vehicleType=vehicleType;
     }
+
+    // Getters and Setters
+    public UUID getId() {
+        return id;
+    }
+
+    public String getLicensePlate() {
+        return licensePlate;
+    }
+
+    public VehicleType getVehicleType() {
+        return vehicleType;
+    }
+
+    @Override
+    public String toString() {
+        return "Vehicle{" +
+                "id=" + id +
+                ", licensePlate='" + licensePlate + '\'' +
+                ", vehicleType=" + vehicleType +
+                '}';
+    }
 }
