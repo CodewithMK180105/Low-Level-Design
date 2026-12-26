@@ -18,18 +18,13 @@
 ```java
 logger.setLevel(LogLevel.WARNING);
 
-logger.debug("This won't be logged");
-logger.info("This won't be logged");
+logger.debug("This won't be logged"); // Skipped
+logger.info("This won't be logged");  // Skipped
 
-// Skipped
 
-logger.warning("This will be logged");
 
-// Logged
-
-logger.error("This will be logged");
-
-// Logged
+logger.warning("This will be logged");  // Logged
+logger.error("This will be logged");  // Skipped
 ```
 
 ## 2. Log Message Structure
@@ -81,6 +76,23 @@ logger.error("Payment failed for user {}", userId);
 - Customize how log messages appear in output.
 - Control timestamp format, level display, and message layout.
 - Different formats for different destinations.
+
+---
+
+# NON-FUNCTIONAL REQUIREMENTS
+
+1. **Thread Safety:** Handle concurrent logging without data corruption.
+2. **Performance:** Minimal overhead for logging operations.
+3. **Extensibility:** Easy to add new log levels and destinations.
+4. **Configurability:** Runtime configuration changes.
+5. **Memory Efficiency:** Reasonable memory usage.
+
+# EDGE CASES
+
+1. Multiple threads logging simultaneously (writing in same lines).
+2. Invalid log levels or configurations.
+3. File system full during file logging.
+4. Database connection failure during database logging.
 
 ---
 
