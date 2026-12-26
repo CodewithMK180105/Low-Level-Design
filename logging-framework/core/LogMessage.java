@@ -2,6 +2,10 @@ package core;
 
 import java.time.Instant;
 
+/**
+ * Represents a log message with timestamp, level, message, and optional source.
+ * Immutable data class with builder pattern for construction.
+ */
 public class LogMessage {
     private final Instant timestamp;
     private final LogLevel level;
@@ -15,6 +19,7 @@ public class LogMessage {
         this.source = builder.source;
     }
 
+    
     public Instant getTimestamp() {
         return timestamp;
     }
@@ -33,12 +38,15 @@ public class LogMessage {
 
     @Override
     public String toString() {
-        return String.format("LogMessage{timestamp=%s, level=%s, message='%s', source='%s'}",
-                timestamp, level, message, source);
+        return String.format("LogMessage{timestamp=%s, level=%s, message='%s', source='%s'}", 
+            timestamp, level, message, source);
     }
 
+    /**
+     * Builder class for LogMessage construction.
+     */
     public static class Builder {
-        private Instant timestamp= Instant.now();
+        private Instant timestamp = Instant.now();
         private LogLevel level;
         private String message;
         private String source;
@@ -53,8 +61,8 @@ public class LogMessage {
             return this;
         }
 
-        public Builder source(String sourceString) {
-            this.source = sourceString;
+        public Builder source(String source) {
+            this.source = source;
             return this;
         }
 
@@ -66,11 +74,11 @@ public class LogMessage {
         public LogMessage build() {
             if (level == null) {
                 throw new IllegalStateException("LogLevel is required");
-            } 
+            }
             if (message == null || message.trim().isEmpty()) {
                 throw new IllegalStateException("Message is required");
             }
             return new LogMessage(this);
         }
     }
-}
+} 

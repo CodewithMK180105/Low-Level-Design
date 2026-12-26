@@ -1,17 +1,21 @@
 package core;
 
+/**
+ * Configuration settings for the logging framework.
+ * Contains root level and other configuration parameters.
+ */
 public class LogConfiguration {
     private LogLevel rootLevel;
 
     public LogConfiguration() {
-        this.rootLevel = LogLevel.INFO; // Default log level
+        this.rootLevel = LogLevel.INFO; // Default level
     }
 
     public LogConfiguration(LogLevel rootLevel) {
         this.rootLevel = rootLevel;
     }
 
-    public LogLevel getLogLevel() {
+    public LogLevel getRootLevel() {
         return rootLevel;
     }
 
@@ -23,4 +27,4 @@ public class LogConfiguration {
     public String toString() {
         return String.format("LogConfiguration{rootLevel=%s}", rootLevel);
     }
-}
+} 
